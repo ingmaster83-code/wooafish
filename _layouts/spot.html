@@ -8,6 +8,11 @@ layout: default
   <span>›</span>
   <a href="/region/{{ page.regionSlug }}/">{{ page.region }}</a>
   <span>›</span>
+  {% assign c_last = page.city | slice: -1 %}
+  {% if page.region != "세종" and c_last == "시" or page.region != "세종" and c_last == "군" or page.region != "세종" and c_last == "구" %}
+  <a href="/region/{{ page.regionSlug }}/{{ page.city | replace: ' ', '-' }}/">{{ page.city }}</a>
+  <span>›</span>
+  {% endif %}
   <a href="/type/{{ page.typeSlug }}/">{{ page.typeLabel }}</a>
   <span>›</span>
   <span>{{ page.spotName }}</span>

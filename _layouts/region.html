@@ -34,7 +34,12 @@ layout: default
       {% assign city_names = page.spots | map: 'city' | uniq | sort %}
       {% for c in city_names %}
       {% assign c_count = page.spots | where: 'city', c | size %}
+      {% assign c_last = c | slice: -1 %}
+      {% if page.region != "세종" and c_last == "시" or page.region != "세종" and c_last == "군" or page.region != "세종" and c_last == "구" %}
+      <a href="/region/{{ page.region_slug }}/{{ c | replace: ' ', '-' }}/" class="region-btn-sm">{{ c }} <span class="count">{{ c_count }}</span></a>
+      {% else %}
       <span class="region-btn-sm">{{ c }} <span class="count">{{ c_count }}</span></span>
+      {% endif %}
       {% endfor %}
     </div>
   </div>

@@ -78,9 +78,6 @@ layout: default
     {% endif %}
   </div>
 
-  <!-- 광고 -->
-  <div class="ad-slot">{% include ad.html %}</div>
-
   <!-- 오늘의 바다낚시지수 -->
   {% if page.nearestFishingIndex %}
   {% assign fi = page.nearestFishingIndex %}
@@ -119,14 +116,6 @@ layout: default
   </div>
   {% endif %}
 
-  <!-- 우아물때 교차링크 -->
-  {% if page.nearestTide %}
-  <div class="tide-crosslink-banner">
-    <span>🌊 {% if page.nearestTide.spotName == page.spotName %}{{ page.spotName }} 오늘 물때(만조·간조) 시각이 궁금하다면?{% else %}{{ page.spotName }} 근처 물때(만조·간조) 시각이 궁금하다면?{% endif %}</span>
-    <a href="https://wooatide.wooahouse.com/spot/{{ page.nearestTide.slug }}/" target="_blank" rel="noopener">{{ page.nearestTide.spotName }} 물때표 보기 →</a>
-  </div>
-  {% endif %}
-
   <!-- 낚시터 소개 -->
   {% if page.point and page.point != "" %}
   <div class="market-section">
@@ -146,6 +135,9 @@ layout: default
   </div>
   {% endif %}
 
+  <!-- 광고 -->
+  <div class="ad-slot">{% include ad.html %}</div>
+
   {% if page.nearby and page.nearby != "" %}
   <div class="market-section">
     <h2>🗺️ 주변 관광지</h2>
@@ -163,6 +155,14 @@ layout: default
 {% include nearby.html %}
 
   <!-- 같은 지역 다른 낚시터 -->
+  <!-- 우아물때 교차링크 -->
+  {% if page.nearestTide %}
+  <div class="tide-crosslink-banner">
+    <span>🌊 {% if page.nearestTide.spotName == page.spotName %}{{ page.spotName }} 오늘 물때(만조·간조) 시각이 궁금하다면?{% else %}{{ page.spotName }} 근처 물때(만조·간조) 시각이 궁금하다면?{% endif %}</span>
+    <a href="https://wooatide.wooahouse.com/spot/{{ page.nearestTide.slug }}/" target="_blank" rel="noopener">{{ page.nearestTide.spotName }} 물때표 보기 →</a>
+  </div>
+  {% endif %}
+
   {% if page.same_region and page.same_region.size > 0 %}
   {% include topic_guide.html %} <!-- topic-guide-2026-11 -->
 
